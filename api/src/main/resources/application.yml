@@ -1,0 +1,21 @@
+server:
+  address: ${MONITOR_BIND:127.0.0.1}
+  port: 8080
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: strict
+
+spring:
+  application:
+    name: monitor-api
+  datasource:
+    url: ${MONITOR_DB_URL:jdbc:postgresql://localhost:5432/monitor}
+    username: ${MONITOR_DB_USER:monitor}
+    password: ${MONITOR_DB_PASSWORD}
+  security:
+    user:
+      name: ${MONITOR_ADMIN_USER:admin}
+      password: ${MONITOR_ADMIN_PASSWORD}   # no default on purpose: the API won't start without it
