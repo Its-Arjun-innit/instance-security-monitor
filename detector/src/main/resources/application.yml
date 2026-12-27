@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: monitor-detector
+  main:
+    web-application-type: none
+  datasource:
+    url: ${MONITOR_DB_URL:jdbc:postgresql://localhost:5432/monitor}
+    username: ${MONITOR_DB_USER:monitor}
+    password: ${MONITOR_DB_PASSWORD}
+
+monitor:
+  # Compared without case and without ".exe".
+  suspicious-processes: xmrig, minerd, cpuminer, mimikatz, ncat, netcat, psexesvc
